@@ -2,7 +2,7 @@
 
 These rules are binding for Thara and for each tool that carries a copy. Change them only in [Thara](https://github.com/JoeChala/thara), with the owner's approval and a decision record. The reasons and the low-level detail are in [the architecture plan](https://github.com/JoeChala/thara/blob/main/docs/plans/architecture.md).
 
-A tool's own `ARCHITECTURE.md` lists its crates and may add rules. It may not weaken these.
+A tool's own `ARCHITECTURE.md` lists its crates and may add rules. It may not weaken these. How to write the code is in the guidelines for [Rust](../guidelines/rust.md), [public APIs](../guidelines/public-api.md) and [testing](../guidelines/testing.md).
 
 ## Shape
 

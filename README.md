@@ -1,6 +1,6 @@
 # Thara
 
-Small Rust tools that sit on top of Ubuntu. *Thara* (തറ) is Malayalam for a floor or raised platform: the base the tools stand on. The first one here is `season`, which will switch the desktop between modes such as developer, theater, casual and model training.
+Small Rust tools that sit on top of Ubuntu. *Thara* (തറ) is Malayalam for a floor or raised platform: the base the tools stand on. The first one is [`scene`](https://github.com/JoeChala/scene), which will switch the desktop between modes such as developer, theater, casual and model training.
 
 **Status:** repository setup only. No feature is built yet.
 

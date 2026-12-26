@@ -9,7 +9,7 @@ The binding rules are in `docs/shared/architecture.md`, which wins if the two di
 Thara is not one program. It is several small programs that follow the same rules.
 
 ```text
- you ──> season ──┐
+ you ──> scene ───┐
  you ──> cellar ──┼──> library crates (-core) ──> traits ──> adapters ──> the machine
  you ──> kiln ────┘                                              systemd, GNOME, PipeWire, files, GPU
              │
@@ -28,11 +28,11 @@ Thara is not one program. It is several small programs that follow the same rule
 
 | Piece | Repository | May be used by this one |
 | --- | --- | --- |
-| Season, Cellar, Kiln, Crumb | This one | - |
+| Scene, Cellar, Kiln, Crumb | This one | - |
 | Rice | Its own | Yes, as a library pinned to a commit |
 | Rosily | Its own | No. It may use crates from here |
 | Cairn | Its own | No |
-| Burrow | Its own | No. Season may one day run its lock command, and nothing else |
+| Burrow | Its own | No. Scene may one day run its lock command, and nothing else |
 
 Dependencies point one way, so this repository always builds from a public clone.
 
@@ -41,7 +41,7 @@ This changes the earlier idea of building Rosily here. If Crumb needs the naming
 ## 2. Inside one tool
 
 ```text
- season (binary)                           season-core (library)
+ scene (binary)                            scene-core (library)
  ┌───────────────────────────────┐         ┌──────────────────────────────┐
  │ main.rs    arguments, output, │  calls  │ plan      what would change  │
  │            exit code          │ ──────> │ switch    apply, verify,     │
@@ -128,7 +128,7 @@ A mode must know this, because it decides what is left after a restart.
 | Unit | CPU share set with `--runtime` | Restart |
 | Held | Preventing sleep | The process holding it exits |
 
-"Held" is the awkward one. `season` exits at once, so it cannot hold anything itself. A later slice hands that to a small systemd user unit.
+"Held" is the awkward one. `scene` exits at once, so it cannot hold anything itself. A later slice hands that to a small systemd user unit.
 
 ### Where files go
 
@@ -145,7 +145,7 @@ Every saved file starts with a `version` number. A tool refuses a version it doe
 An error answers three questions, in this order: **what failed, what state things are in now, and what to do next.**
 
 ```text
-season: could not switch to theater
+scene: could not switch to theater
   Bluetooth profile did not change within 2 seconds
   Everything was put back. You are still in casual.
 ```
@@ -178,11 +178,11 @@ Share code when a second tool needs it, and name the crate after its job.
 
 | Candidate | First user | Move it out when |
 | --- | --- | --- |
-| Atomic save and lock | Season | Cellar needs it |
-| Running programs with a time limit | Season | Kiln needs it |
+| Atomic save and lock | Scene | Cellar needs it |
+| Running programs with a time limit | Scene | Kiln needs it |
 | `safe-change`, for moving and deleting files | Cellar | It starts as its own crate |
 
-Season's undo and `safe-change` look alike but stay separate. Setting a value twice is harmless, so Season can simply repeat an undo. Moving a file twice is not, so `safe-change` needs a record of each step.
+Scene's undo and `safe-change` look alike but stay separate. Setting a value twice is harmless, so Scene can simply repeat an undo. Moving a file twice is not, so `safe-change` needs a record of each step.
 
 **Cairn** can use these crates later if they are published. Two things to settle first: this repository needs a licence, and Cairn's error types, such as `StoreError(String)`, should become enums inside Cairn. That second change needs nothing from here.
 
@@ -190,13 +190,13 @@ Season's undo and `safe-change` look alike but stay separate. Setting a value tw
 
 | Tool | Stays running | Hardest part |
 | --- | --- | --- |
-| Season | No | Settings that other programs also change |
+| Scene | No | Settings that other programs also change |
 | Cellar | No, a timer starts it | Moving files between two disks, where rename is not possible |
 | Kiln | Yes, a systemd user service owns the job | A job must survive the dashboard closing |
 | Crumb | Only while the browser has it open | Speaking the browser's message format over standard input and output |
 
 ## 8. Changes made to `ARCHITECTURE.md`
 
-1. **Rule 1** says the desktop is never left between two modes. No program can promise that against `kill -9` or a power cut. Now: *"A failed switch rolls back. An interrupted one is recorded, and the next `season switch` undoes it before doing anything else. Headless training also recovers without a command."* The last sentence keeps this in line with rule 4.
+1. **Rule 1** says the desktop is never left between two modes. No program can promise that against `kill -9` or a power cut. Now: *"A failed switch rolls back. An interrupted one is recorded, and the next `scene switch` undoes it before doing anything else. Headless training also recovers without a command."* The last sentence keeps this in line with rule 4.
 2. Sections 1, 3, 4 and 5 were added as rules.
 3. Rosily left "Not here yet". Decision 0006 replaces that part of 0004.
