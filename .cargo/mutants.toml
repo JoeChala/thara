@@ -1,0 +1,3 @@
+# The guards in xtask are proved by `just prove-guards` instead.
+exclude_globs = ["xtask/**"]
+test_tool = "nextest"

@@ -1,0 +1,9 @@
+/target
+/external/
+/mutants.out*
+/.review
+/PLAN.md
+.env
+.env.*
+.claude/settings.local.json
+__pycache__/

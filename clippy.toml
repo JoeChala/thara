@@ -1,0 +1,11 @@
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-unwrap-in-tests = true
+
+# A user's file may only be moved or removed by code that can undo it.
+disallowed-methods = [
+  { path = "std::fs::remove_dir", reason = "file changes go through the undo journal" },
+  { path = "std::fs::remove_dir_all", reason = "file changes go through the undo journal" },
+  { path = "std::fs::remove_file", reason = "file changes go through the undo journal" },
+  { path = "std::fs::rename", reason = "it silently overwrites the target; go through the undo journal" },
+]

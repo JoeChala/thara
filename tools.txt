@@ -1,0 +1,5 @@
+just 1.60.0
+cargo-nextest 0.9.154
+cargo-deny 0.22.3
+cargo-mutants 27.1.0
+cargo-shear 1.14.1

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(cargo check *)",
+      "Bash(cargo clippy *)",
+      "Bash(cargo nextest run *)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git status *)",
+      "Bash(just check)",
+      "Bash(just check-fast)",
+      "Bash(just fmt)",
+      "Bash(just guards)",
+      "Bash(just lint)",
+      "Bash(just mutants *)",
+      "Bash(just prove-guards)",
+      "Bash(just review-diff *)",
+      "Bash(just test *)"
+    ],
+    "ask": [
+      "Bash(cargo add *)",
+      "Bash(cargo install *)",
+      "Bash(cargo remove *)",
+      "Bash(cargo update *)",
+      "Bash(git commit *)",
+      "Bash(git merge *)",
+      "Bash(git push *)",
+      "Bash(git rebase *)",
+      "Bash(git tag *)",
+      "Bash(just clone-external)",
+      "Bash(just color-start *)",
+      "Bash(just setup)",
+      "Bash(just sync-dev *)",
+      "Edit(/.claude/**)",
+      "Edit(/.githooks/**)",
+      "Edit(/.github/**)",
+      "Edit(/ARCHITECTURE.md)",
+      "Edit(/PLAN.md)",
+      "Edit(/Cargo.toml)",
+      "Edit(/clippy.toml)",
+      "Edit(/deny.toml)",
+      "Edit(/docs/decisions/**)",
+      "Edit(/docs/guidelines/**)",
+      "Edit(/justfile)",
+      "Edit(/scripts/**)",
+      "Edit(/xtask/**)"
+    ],
+    "deny": [
+      "Bash(cargo publish *)",
+      "Bash(git push --force *)",
+      "Bash(git reset --hard *)",
+      "Bash(rm -rf *)",
+      "Bash(sudo *)",
+      "Read(.env)",
+      "Read(.env.*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          { "type": "command", "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/session_start.sh", "args": [] }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          { "type": "command", "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/pre_edit.py", "args": [] }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          { "type": "command", "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/pre_bash.py", "args": [] }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          { "type": "command", "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/post_edit.py", "args": [] }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "${CLAUDE_PROJECT_DIR}/.claude/hooks/stop.py", "args": [], "timeout": 600 }
+        ]
+      }
+    ]
+  }
+}
