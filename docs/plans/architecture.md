@@ -2,7 +2,7 @@
 
 **Status:** approved on 2026-12-27
 
-The binding rules are in `ARCHITECTURE.md`, which wins if the two disagree. This explains them. The decisions are 0005 and 0006.
+The binding rules are in `docs/shared/architecture.md`, which wins if the two disagree. This explains them. The decisions are 0005 and 0006. Decision 0007 came later: each tool now has its own repository, which changes the table in section 1.
 
 ## 1. The system
 

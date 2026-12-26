@@ -2,7 +2,7 @@
 
 **Status:** approved on 2026-12-27
 
-Follows `ARCHITECTURE.md`. The reasons are in `docs/plans/architecture.md`.
+Follows `docs/shared/architecture.md`. The reasons are in `docs/plans/architecture.md`.
 
 ## Why
 

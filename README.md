@@ -36,4 +36,4 @@ just check
 
 Claude is used as a development tool here. Every change passes the same checks, whoever wrote it.
 
-[CONTRIBUTING.md](CONTRIBUTING.md) has the full workflow and [ARCHITECTURE.md](ARCHITECTURE.md) has the shape of the system.
+[CONTRIBUTING.md](CONTRIBUTING.md) has the full workflow, [the shared rules](docs/shared/architecture.md) say how every tool behaves, and [ARCHITECTURE.md](ARCHITECTURE.md) says what this repository holds.

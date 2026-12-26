@@ -1,6 +1,6 @@
 # 0004: Tools with their own users keep their own repository
 
-**Status:** accepted. Where Rosily lives is replaced by 0006
+**Status:** replaced by 0006 for Rosily, and by 0007 for the rest
 
 ## Problem
 
