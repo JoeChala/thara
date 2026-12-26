@@ -8,10 +8,16 @@ default:
 setup:
     scripts/setup.sh
 
-# Clone the tools that keep their own repository
-clone-external:
-    mkdir -p external
-    [[ -d external/rice-converter ]] || git clone https://github.com/JoeChala/rice-converter external/rice-converter
+# Recipes for one repository only
+import? 'local.just'
+
+# Compare the shared files with Thara. Needs the network, so CI runs it and `check` does not
+shared-check:
+    scripts/shared.sh check
+
+# Copy the shared files from Thara's latest commit, or from the one given
+shared-sync commit="":
+    scripts/shared.sh sync {{ commit }}
 
 # Format every file
 fmt:

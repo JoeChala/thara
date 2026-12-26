@@ -1,0 +1,26 @@
+# What every tool copies from Thara, one file or folder on each line.
+# Change these files only in Thara. A tool gets them with: just shared-sync
+.cargo
+.claude/agents
+.claude/hooks
+.claude/rules
+.claude/settings.json
+.claude/skills
+.config
+.editorconfig
+.githooks
+.github
+CONTRIBUTING.md
+clippy.toml
+deny.toml
+docs/coloring-books/TEMPLATE.md
+docs/decisions/TEMPLATE.md
+docs/guidelines
+docs/plans/TEMPLATE.md
+docs/shared
+justfile
+rust-toolchain.toml
+scripts
+shared-paths.txt
+tools.txt
+xtask
