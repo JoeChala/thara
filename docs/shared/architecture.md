@@ -21,6 +21,13 @@ A crate ending in `-core` holds rules and no input or output to the desktop. It 
 2. **A user's file can always be recovered.** Every move, rename or delete goes through the undo journal.
 3. **Tests never touch the live desktop.** They use fakes.
 4. **Headless training always has a way back** to the desktop, without the user typing anything. This includes an interrupted switch.
+5. **Nothing is overwritten** unless the user asked for it.
+6. **No tool resizes, formats or creates partitions.** That code must not exist.
+7. **Finding a drive is not permission to use it.**
+8. **Everything works offline and stays on the machine.** No page text or clipboard contents are recorded.
+9. **Every suggestion says why it was made.**
+10. **No core feature needs an LLM.**
+11. **No tool reads, records or logs anything from Burrow.**
 
 ## How a change happens
 
