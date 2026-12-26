@@ -7,13 +7,19 @@ import sys
 from pathlib import Path
 
 
-def branch_of(directory: Path) -> str:
-    while not directory.exists():
-        directory = directory.parent
+def repository_of(path: Path) -> Path | None:
+    return next((folder for folder in path.parents if (folder / ".git").exists()), None)
+
+
+def branch_of(root: Path) -> str:
+    # Naming the git folder stops git from falling back to a repository further up.
     result = subprocess.run(
-        ["git", "-C", str(directory), "symbolic-ref", "--quiet", "--short", "HEAD"],
+        ["git", f"--git-dir={root / '.git'}", "symbolic-ref", "--quiet", "--short", "HEAD"],
         capture_output=True, text=True, check=False,
     )
+    # 1 means no branch is checked out. Anything higher means git could not tell.
+    if result.returncode > 1:
+        raise RuntimeError(result.stderr.strip())
     return result.stdout.strip()
 
 
@@ -22,10 +28,7 @@ def is_handwritten(branch: str) -> bool:
 
 
 def problem(path: Path, root: Path, branch: str) -> str | None:
-    try:
-        relative = path.resolve().relative_to(root.resolve())
-    except ValueError:
-        return None
+    relative = path.relative_to(root)
     if relative.name == "Cargo.lock":
         return "Cargo.lock is generated. Run cargo instead of editing it."
     if relative.parts[:1] == ("crates",) and is_handwritten(branch):
@@ -38,12 +41,11 @@ def problem(path: Path, root: Path, branch: str) -> str | None:
 
 def main() -> int:
     event = json.load(sys.stdin)
-    path = Path(event["tool_input"].get("file_path") or event["tool_input"]["notebook_path"])
-    top = subprocess.run(
-        ["git", "-C", event["cwd"], "rev-parse", "--show-toplevel"],
-        capture_output=True, text=True, check=True,
-    ).stdout.strip()
-    message = problem(path, Path(top), branch_of(path.parent))
+    named = event["tool_input"].get("file_path") or event["tool_input"]["notebook_path"]
+    path = (Path(event["cwd"]) / named).resolve()
+    # The repository that holds the file decides, wherever the session started.
+    root = repository_of(path)
+    message = problem(path, root, branch_of(root)) if root else None
     if message:
         print(message, file=sys.stderr)
         return 2
