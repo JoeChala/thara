@@ -12,18 +12,34 @@ use crate::{guards, repo};
 /// Where the proof's own crate goes in the copy.
 const SAMPLE: &str = "crates/planted-core";
 
+/// Each guard, and what gets planted for it. A guard may have several.
+const PLANTS: &[(&str, &str)] = &[
+    ("layers", "zbus"),
+    ("live-desktop", "systemctl"),
+    ("live-desktop", "pactl"),
+    ("module-size", "a long file"),
+    ("held-by", "a rule nobody enforces"),
+    ("test-ratchet", "a missing test"),
+];
+
 pub fn run(root: &Path) -> Result<ExitCode> {
     for guard in guards::ALL {
-        let copy = copy_of(root)?;
-        let clean = (guard.check)(copy.path(), Some("HEAD"))?;
-        if !clean.is_empty() {
-            bail!("{} rejects the clean repository: {clean:?}", guard.name);
+        let plants = PLANTS.iter().filter(|(name, _)| *name == guard.name);
+        if plants.clone().count() == 0 {
+            bail!("no planted violation for {}; add one here", guard.name);
         }
-        plant(guard.name, copy.path())?;
-        if (guard.check)(copy.path(), Some("HEAD"))?.is_empty() {
-            bail!("{} did not notice its planted violation", guard.name);
+        for (_, violation) in plants {
+            let copy = copy_of(root)?;
+            let clean = (guard.check)(copy.path(), Some("HEAD"))?;
+            if !clean.is_empty() {
+                bail!("{} rejects the clean repository: {clean:?}", guard.name);
+            }
+            plant(guard.name, violation, copy.path())?;
+            if (guard.check)(copy.path(), Some("HEAD"))?.is_empty() {
+                bail!("{} did not notice {violation}", guard.name);
+            }
+            println!("{}: fires on {violation}", guard.name);
         }
-        println!("{}: fires", guard.name);
     }
     Ok(ExitCode::SUCCESS)
 }
@@ -73,7 +89,7 @@ fn add_sample_crate(root: &Path) -> Result<()> {
     Ok(fs::write(manifest, listed)?)
 }
 
-fn plant(guard: &str, root: &Path) -> Result<()> {
+fn plant(guard: &str, violation: &str, root: &Path) -> Result<()> {
     let sample = root.join(SAMPLE);
     let planted = sample.join("src/planted.rs");
     match guard {
@@ -83,7 +99,7 @@ fn plant(guard: &str, root: &Path) -> Result<()> {
         ),
         "live-desktop" => Ok(fs::write(
             planted,
-            "fn f() { Command::new(\"systemctl\"); }\n",
+            format!("fn f() {{ Command::new(\"{violation}\"); }}\n"),
         )?),
         "module-size" => Ok(fs::write(planted, "// line\n".repeat(401))?),
         "held-by" => append(

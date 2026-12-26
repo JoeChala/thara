@@ -12,6 +12,10 @@ import sys
 READ_ONLY = {
     "gsettings": {"get", "list-keys", "list-recursively", "list-schemas", "range"},
     "loginctl": {"list-sessions", "session-status", "show-session", "show-user"},
+    "pactl": {
+        "get-default-sink", "get-default-source", "get-sink-mute", "get-sink-volume",
+        "get-source-mute", "get-source-volume", "info", "list", "stat", "subscribe",
+    },
     "powerprofilesctl": {"get", "list"},
     "systemctl": {"cat", "is-active", "is-enabled", "list-timers", "list-units", "show", "status"},
     "wpctl": {"get-volume", "inspect", "status"},

@@ -5,7 +5,8 @@ targets = ["x86_64-unknown-linux-gnu"]
 yanked = "deny"
 
 [licenses]
-allow = ["Apache-2.0", "MIT"]
+# Unicode-3.0 covers the character tables in unicode-ident, which every derive macro needs.
+allow = ["Apache-2.0", "MIT", "Unicode-3.0"]
 private = { ignore = true }
 
 [bans]
