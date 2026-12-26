@@ -9,6 +9,9 @@ use tempfile::TempDir;
 
 use crate::{guards, repo};
 
+/// Where the proof's own crate goes in the copy.
+const SAMPLE: &str = "crates/planted-core";
+
 pub fn run(root: &Path) -> Result<ExitCode> {
     for guard in guards::ALL {
         let copy = copy_of(root)?;
@@ -32,6 +35,7 @@ fn copy_of(root: &Path) -> Result<TempDir> {
         fs::create_dir_all(target.parent().context("file without a parent")?)?;
         fs::copy(root.join(&path), target)?;
     }
+    add_sample_crate(copy.path())?;
     let git = |args: &[&str]| repo::output(copy.path(), "git", args);
     git(&["init", "--quiet"])?;
     git(&["add", "--all"])?;
@@ -49,11 +53,32 @@ fn copy_of(root: &Path) -> Result<TempDir> {
     Ok(copy)
 }
 
+/// Adds a harmless `-core` crate to break, so the proof needs none of the repository's own.
+fn add_sample_crate(root: &Path) -> Result<()> {
+    let sample = root.join(SAMPLE);
+    fs::create_dir_all(sample.join("src"))?;
+    fs::write(
+        sample.join("Cargo.toml"),
+        "[package]\nname = \"planted-core\"\nversion = \"0.0.0\"\nedition = \"2024\"\n",
+    )?;
+    fs::write(sample.join("src/lib.rs"), "")?;
+
+    let manifest = root.join("Cargo.toml");
+    let text = fs::read_to_string(&manifest)?;
+    let members = "members = [";
+    if !text.contains(members) {
+        bail!("Cargo.toml has no `{members}` line to add the sample crate to");
+    }
+    let listed = text.replacen(members, &format!("{members}\"{SAMPLE}\", "), 1);
+    Ok(fs::write(manifest, listed)?)
+}
+
 fn plant(guard: &str, root: &Path) -> Result<()> {
-    let planted = root.join("crates/season-core/src/planted.rs");
+    let sample = root.join(SAMPLE);
+    let planted = sample.join("src/planted.rs");
     match guard {
         "layers" => append(
-            &root.join("crates/season-core/Cargo.toml"),
+            &sample.join("Cargo.toml"),
             "\n[dependencies.zbus]\nversion = \"5\"\n",
         ),
         "live-desktop" => Ok(fs::write(
