@@ -60,6 +60,51 @@ class BashHook(unittest.TestCase):
         self.assertEqual(run_hook("pre_bash.py", ROOT, {}).returncode, 2)
 
 
+class EditHookAcrossRepositories(unittest.TestCase):
+    """The branch that counts is the one holding the file, not the session."""
+
+    def setUp(self):
+        self.base = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.base)
+
+    def repository(self, name: str, branch: str) -> Path:
+        path = self.base / name
+        subprocess.run(
+            ["git", "init", "--quiet", f"--initial-branch={branch}", str(path)], check=True
+        )
+        return path
+
+    def test_protection_follows_the_repository_of_the_file(self):
+        for number, (place, session_branch, file_branch, expected) in enumerate([
+            ("inside", "dev", "main", 2),
+            ("inside", "main", "dev", 0),
+            ("beside", "dev", "main", 2),
+            ("beside", "main", "dev", 0),
+        ]):
+            with self.subTest(place=place, session=session_branch, file=file_branch):
+                session = self.repository(f"session{number}", session_branch)
+                name = f"session{number}/external/tool" if place == "inside" else f"tool{number}"
+                tool = self.repository(name, file_branch)
+                for file in ["crates/a/src/lib.rs", "docs/plans/a.md"]:
+                    result = run_hook("pre_edit.py", session, {"file_path": str(tool / file)})
+                    wanted = expected if file.startswith("crates/") else 0
+                    self.assertEqual(result.returncode, wanted, f"{file}: {result.stderr}")
+
+    def test_a_file_outside_any_repository_is_allowed(self):
+        session = self.repository("session", "main")
+        outside = self.base / "crates" / "notes.rs"
+        for cwd in [session, self.base]:
+            with self.subTest(cwd=cwd.name):
+                result = run_hook("pre_edit.py", cwd, {"file_path": str(outside)})
+                self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_blocks_when_git_cannot_read_the_repository(self):
+        broken = self.repository("broken", "main")
+        (broken / ".git" / "HEAD").write_text("damaged\n")
+        result = run_hook("pre_edit.py", self.base, {"file_path": str(broken / "crates/a.rs")})
+        self.assertEqual(result.returncode, 2)
+
+
 class InRepository(unittest.TestCase):
     def setUp(self):
         self.repo = Path(tempfile.mkdtemp())
