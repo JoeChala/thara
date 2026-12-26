@@ -37,6 +37,8 @@ class BashHook(unittest.TestCase):
             "cargo publish",
             "systemctl --user stop pipewire",
             "wpctl set-volume 1 0.5",
+            "pactl set-card-profile card a2dp-sink",
+            "LC_ALL=C pactl --format=json set-default-sink x",
             "gsettings set org.gnome.desktop.interface x y",
         ]:
             with self.subTest(command):
@@ -51,6 +53,7 @@ class BashHook(unittest.TestCase):
             "rm notes.txt",
             "systemctl --user status pipewire",
             "wpctl status | head",
+            "LC_ALL=C pactl --format=json list cards",
         ]:
             with self.subTest(command):
                 result = run_hook("pre_bash.py", ROOT, {"command": command})

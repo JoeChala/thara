@@ -46,6 +46,7 @@ const OUTSIDE_WORLD: &[&str] = &["clap", "gtk4", "iced", "nvml-wrapper", "ratatu
 const DESKTOP_CALLS: &[&str] = &[
     "Command::new(\"gsettings\")",
     "Command::new(\"loginctl\")",
+    "Command::new(\"pactl\")",
     "Command::new(\"powerprofilesctl\")",
     "Command::new(\"systemctl\")",
     "Command::new(\"systemd-run\")",
