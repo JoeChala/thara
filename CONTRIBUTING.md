@@ -24,6 +24,10 @@ Work on one feature at a time.
 
 Make tooling changes on a `setup/` branch from `main`, then merge `main` into `dev`.
 
+## Shared files
+
+The files listed in `shared-paths.txt` are the same in every tool. Change them only in [Thara](https://github.com/JoeChala/thara). In a tool, run `just shared-sync` on a `setup/` branch to get the latest ones. `thara.txt` records which Thara commit they came from, and CI fails if a copy differs.
+
 ## When a mistake gets through
 
 Ask whether a machine could have caught it. If so, add a guard in `xtask` and a planted violation in `xtask/src/prove.rs`. If not, add one line to the reviewer that should have seen it.

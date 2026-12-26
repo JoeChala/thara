@@ -31,6 +31,7 @@
       "Bash(just clone-external)",
       "Bash(just color-start *)",
       "Bash(just setup)",
+      "Bash(just shared-sync *)",
       "Bash(just sync-dev *)",
       "Edit(/.claude/**)",
       "Edit(/.githooks/**)",
@@ -45,6 +46,8 @@
       "Edit(/docs/shared/**)",
       "Edit(/justfile)",
       "Edit(/scripts/**)",
+      "Edit(/shared-paths.txt)",
+      "Edit(/thara.txt)",
       "Edit(/xtask/**)"
     ],
     "deny": [
