@@ -4,6 +4,8 @@
 
 Carries out decision 0007.
 
+Season has since been renamed Scene, in decision 0009. This plan keeps the old name.
+
 ## Why
 
 Season gets a repository of its own, with the same checks it has here. Later tools start the same way.
