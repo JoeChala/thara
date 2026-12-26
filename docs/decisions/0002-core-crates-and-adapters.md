@@ -1,6 +1,6 @@
 # 0002: One repository, with rules kept apart from the desktop
 
-**Status:** accepted
+**Status:** accepted. The single workspace is replaced by 0007. The split into `-core` crates and `adapters` still holds
 
 ## Problem
 

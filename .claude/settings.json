@@ -42,6 +42,7 @@
       "Edit(/deny.toml)",
       "Edit(/docs/decisions/**)",
       "Edit(/docs/guidelines/**)",
+      "Edit(/docs/shared/**)",
       "Edit(/justfile)",
       "Edit(/scripts/**)",
       "Edit(/xtask/**)"

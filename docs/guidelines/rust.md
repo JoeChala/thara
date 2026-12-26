@@ -16,7 +16,7 @@ Held by: `lint:disallowed-methods`, `review:safety-reviewer`
 
 ## Layers
 
-`-core` crates do not depend on the desktop, a terminal, a window toolkit or any crate that is not `-core`.
+`-core` crates do not depend on the desktop, a terminal, a window toolkit or any crate of ours that is not `-core`. Pure libraries are fine.
 
 Held by: `guard:layers`, `review:architecture-reviewer`
 

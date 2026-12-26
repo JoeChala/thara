@@ -16,7 +16,7 @@ A tool can fail, be killed or lose power halfway through a change. `ARCHITECTURE
 
 ## Decision
 
-Save the intent first. The steps, the rules for saved files and the exit codes are in `ARCHITECTURE.md`, and every tool that changes something follows them. Rule 1 now promises what can be kept: a failure is undone at once, and an interruption is undone by the next switch.
+Save the intent first. The steps, the rules for saved files and the exit codes are in `docs/shared/architecture.md`, and every tool that changes something follows them. Rule 1 now promises what can be kept: a failure is undone at once, and an interruption is undone by the next command that changes something.
 
 ## Cost
 
